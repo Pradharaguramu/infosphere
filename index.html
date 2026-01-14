@@ -1,0 +1,2038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Corporate Training & Leadership Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --primary:#1f3a5f;
+  --secondary:#2c5877;
+  --accent:#4f81bd;
+  --bg:#f4f6f9;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:"Segoe UI",Arial,sans-serif;
+  background:var(--bg);
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    linear-gradient(rgba(20,30,48,.85),rgba(36,59,85,.85)),
+    url("https://images.unsplash.com/photo-1504384308090-c894fdcc538d");
+  background-size:cover;
+  background-position:center;
+  animation:bgZoom 45s alternate infinite;
+  z-index:-1;
+}
+
+
+@keyframes bgZoom{to{transform:scale(1.1)}}
+
+header{
+  padding:45px 20px 35px;  /* REDUCED height */
+  text-align:center;
+  color:#fff;
+  background:linear-gradient(135deg,#1f3a5f,#4f81bd);
+}
+
+nav{
+  position:sticky;
+  top:0;
+  background:#fff;
+  box-shadow:0 6px 20px rgba(0,0,0,.15);
+  z-index:10;
+}
+nav ul{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  padding:8px;
+  list-style:none;
+}
+nav a{
+  cursor:pointer;
+  font-weight:600;
+  color:var(--primary);
+  text-decoration:none;
+}
+.page{
+  display:none;
+  max-width:1200px;
+  margin:auto;
+  padding:40px 20px 70px 90px; /* LESS TOP GAP */
+  animation:fadeUp .7s ease;
+}
+
+.page{
+  padding-top:20px;
+}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}}
+
+.block{
+  background:#fff;
+  padding:40px;
+  border-radius:18px;
+  margin-bottom:50px;
+  box-shadow:0 18px 40px rgba(0,0,0,.18);
+}
+
+h2{color:var(--primary)}
+
+.slideshow{
+  position:relative;
+  height:280px;
+  border-radius:16px;
+  overflow:hidden;
+  margin:25px 0;
+}
+.slide{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transition:opacity 1.2s ease;
+}
+.slide.active{opacity:1}
+.slide img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.accordion{
+  background:#eef2f7;
+  padding:16px;
+  border-radius:14px;
+  margin-top:16px;
+  cursor:pointer;
+  font-weight:600;
+}
+.panel{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .4s ease;
+}
+.sub-content{padding:16px 22px}
+.point{padding:8px 0;border-bottom:1px solid #ddd}
+.point:last-child{border-bottom:none}
+
+footer{
+  background:var(--primary);
+  color:#fff;
+  text-align:center;
+  padding:30px;
+}
+
+/* ============================= */
+/* IMAGE RESIZE ONLY – SAFE FIX */
+/* ============================= */
+
+/* Resize all images neatly */
+.page img,
+.block img {
+  width: 500px;          /* control image size */
+  height: 220px;         /* square shape */
+    object-fit: contain;/* show full image (no crop) */
+  display: block;
+  margin: 20px auto;    /* center image */
+  border-radius: 12px;
+  background: #f4f6f9;
+  padding: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.15);
+}
+
+/* Optional: slightly larger on big screens */
+@media (min-width: 1024px) {
+  .page img,
+  .block img {
+    width: 690px;
+    height: 290px;
+  }
+}
+
+/* ============================= */
+/* PROFESSIONAL HOVER MARKS */
+/* ============================= */
+
+/* NAVIGATION HOVER MARK */
+nav a {
+  position: relative;
+  padding: 6px 2px;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transition: width 0.35s ease;
+  border-radius: 2px;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* BLOCK HOVER MARK */
+.block {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.block:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 60px rgba(0,0,0,.22);
+}
+
+/* ACCORDION HOVER MARK */
+.accordion {
+  position: relative;
+  transition: background 0.3s ease, padding-left 0.3s ease;
+}
+
+.accordion::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10%;
+  height: 80%;
+  width: 4px;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 4px;
+}
+
+.accordion:hover {
+  background: #e8eef6;
+  padding-left: 22px;
+}
+
+.accordion:hover::before {
+  opacity: 1;
+}
+
+/* IMAGE & GIF HOVER MARK */
+.page img,
+.block img {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.page img:hover,
+.block img:hover {
+  transform: scale(1.03);
+  box-shadow: 0 16px 36px rgba(0,0,0,.25);
+}
+
+/* SLIDESHOW HOVER MARK */
+.slideshow {
+  position: relative;
+}
+
+.slideshow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  border: 2px solid transparent;
+  transition: border 0.4s ease;
+}
+
+.slideshow:hover::after {
+  border: 2px solid var(--accent);
+}
+
+/* ============================= */
+/* GAME LOCK STYLES */
+/* ============================= */
+
+#gameOverlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+
+.gameBox{
+  background:#fff;
+  padding:40px;
+  border-radius:18px;
+  width:90%;
+  max-width:420px;
+  text-align:center;
+  animation:fadeUp .6s ease;
+}
+
+.gameBox h2{
+  color:var(--primary);
+}
+
+.gameBox button{
+  display:block;
+  width:100%;
+  margin:10px 0;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:var(--accent);
+  color:#fff;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.gameBox button:hover{
+  background:var(--primary);
+}
+
+.question{
+  display:none;
+}
+
+.question.active{
+  display:block;
+}
+
+#gameMsg{
+  color:red;
+  margin-top:10px;
+  font-weight:600;
+}
+/* HOME PAGE PROFESSIONAL STYLING */
+
+.home-wrapper{
+  background:#fff;
+  border-radius:28px;
+  padding:60px;
+  box-shadow:0 28px 60px rgba(0,0,0,.25);
+}
+
+.home-hero{
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:50px;
+  align-items:center;
+}
+
+.home-text h2{
+  font-size:2.2rem;
+  color:#1f3a5f;
+  margin-bottom:10px;
+}
+
+.subtitle{
+  font-size:1.1rem;
+  color:#555;
+  margin-bottom:26px;
+}
+
+.home-points{
+  list-style:none;
+  padding:0;
+}
+.home-points li{
+  margin-bottom:12px;
+  font-weight:500;
+}
+
+.home-visual img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  border-radius:20px;
+}
+
+/* VALUE CARDS */
+
+.home-cards{
+  margin-top:60px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:26px;
+}
+
+.value-card{
+  background:#f4f6f9;
+  padding:26px;
+  border-radius:18px;
+  text-align:center;
+  transition:.3s ease;
+}
+
+.value-card h3{
+  color:#1f3a5f;
+  margin-bottom:8px;
+}
+
+.value-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 16px 36px rgba(0,0,0,.18);
+}
+
+.execution-tab{
+  display:none;
+  animation: execFade .6s ease;
+}
+
+@keyframes execFade{
+  from{
+    opacity:0;
+    transform:translateY(30px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+/* =============================
+   GLOBAL ANIMATION BOOST
+============================= */
+
+/* Smooth everything */
+* {
+  transition: all 0.25s ease;
+}
+
+/* Page entry animation */
+.page.active {
+  animation: pageEnter 0.8s ease;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Hero animation */
+.home-hero {
+  animation: heroSlide 1s ease;
+}
+
+@keyframes heroSlide {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* =============================
+   CARD INTERACTION MAGIC
+============================= */
+
+.value-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.value-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(79,129,189,0.25),
+    transparent
+  );
+  transform: translateX(-100%);
+}
+
+.value-card:hover::after {
+  transform: translateX(100%);
+  transition: transform 0.6s ease;
+}
+
+.value-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 25px 50px rgba(0,0,0,.25);
+}
+/* =============================
+   TAB OPEN ANIMATION
+============================= */
+
+.champion-tab,
+.discipline-tab,
+.learning-tab,
+.execution-tab,
+.team-tab {
+  animation: tabReveal 0.6s ease;
+}
+
+@keyframes tabReveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+/* =============================
+   IMAGE LIFE EFFECT
+============================= */
+
+.page img,
+.block img {
+  animation: imageFloat 6s ease-in-out infinite;
+}
+
+@keyframes imageFloat {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+/* =============================
+   BUTTON ENERGY
+============================= */
+
+button {
+  animation: buttonPulse 2.2s infinite;
+}
+
+@keyframes buttonPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(79,129,189,.5);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(79,129,189,0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(79,129,189,0);
+  }
+}
+/* =============================
+   BACKGROUND BREATHING
+============================= */
+
+body::before {
+  animation: bgZoom 30s ease-in-out infinite alternate,
+             bgFade 8s ease-in-out infinite;
+}
+
+@keyframes bgFade {
+  0% { filter: brightness(0.9); }
+  50% { filter: brightness(1); }
+  100% { filter: brightness(0.9); }
+}
+/* =============================
+   EXECUTION GAME STYLES
+============================= */
+
+.execution-game {
+  text-align: center;
+}
+
+.execution-game h3 {
+  margin-bottom: 20px;
+}
+
+.execution-game button {
+  width: 100%;
+  max-width: 320px;
+  margin: 10px auto;
+  padding: 14px;
+  border-radius: 14px;
+  font-size: 16px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+.execution-game button:hover {
+  background: var(--primary);
+  transform: scale(1.05);
+}
+
+.game-question {
+  display: none;
+  animation: gameFade 0.6s ease;
+}
+
+.game-question.active {
+  display: block;
+}
+
+#execScore {
+  margin-top: 20px;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--primary);
+}
+
+@keyframes gameFade {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* =============================
+   PAGE TRANSITION EFFECT
+============================= */
+
+#pageTransition {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #1f3a5f, #4f81bd);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transition: opacity 0.45s ease;
+}
+
+#pageTransition.active {
+  opacity: 1;
+}
+.value-card {
+  overflow: hidden;
+}
+
+.value-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center,
+    rgba(79,129,189,.35),
+    transparent 60%);
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+
+.value-card:active::before {
+  opacity: 1;
+}
+.value-card {
+  overflow: hidden;
+}
+
+.value-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center,
+    rgba(79,129,189,.35),
+    transparent 60%);
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+
+.value-card:active::before {
+  opacity: 1;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all .7s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* =============================
+   FINAL ASSESSMENT GAME
+============================= */
+
+.final-question {
+  display: none;
+  animation: gameFade 0.6s ease;
+}
+
+.final-question.active {
+  display: block;
+}
+
+.final-question h3 {
+  margin-bottom: 20px;
+}
+
+.final-question button {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 10px auto;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.final-question button:hover {
+  background: var(--primary);
+  transform: scale(1.04);
+}
+
+#finalResult {
+  margin-top: 30px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-align: center;
+}
+
+</style>
+</head>
+
+<body>
+<div id="pageTransition"></div>
+
+<div id="gameOverlay">
+  <div class="gameBox">
+    <h2>Access Challenge</h2>
+
+    <div class="question active">
+      <p>Discipline builds?</p>
+      <button onclick="wrong()">Chaos</button>
+      <button onclick="nextQ()">Trust</button>
+    </div>
+
+    <div class="question">
+      <p>Professionalism is about?</p>
+      <button onclick="wrong()">Titles</button>
+      <button onclick="nextQ()">Behavior</button>
+    </div>
+
+    <div class="question">
+      <p>Champions always?</p>
+      <button onclick="wrong()">Quit early</button>
+      <button onclick="finishGame()">Finish what they start</button>
+    </div>
+
+    <div id="gameMsg"></div>
+  </div>
+</div>
+
+<header>
+  <h1>Corporate Training & Leadership Portal</h1>
+  <B>CONTINUOUS IMPROVEMENT COLLECTIVE SUCCESS</B>
+  <p>Mindset • Discipline • Collaboration • Execution</p>
+</header>
+
+<nav>
+<ul>
+  <li><a onclick="openPage('home')">Home</a></li>
+  <li><a onclick="openPage('champion')">Champion Mindset</a></li>
+  <li><a onclick="openPage('discipline')">Discipline</a></li>
+  <li><a onclick="openPage('leadership')">Leadership</a></li>
+  <li><a onclick="openPage('teamwork')">Teamwork</a></li>
+  <li><a onclick="openPage('execution')">Execution</a></li>
+</ul>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="page">
+  <div class="home-wrapper">
+
+    <!-- Intro Block -->
+    <div class="home-hero">
+      <div class="home-text">
+        <h2>Purpose of the Platform</h2>
+        <p class="subtitle">
+          Transform corporate principles into everyday professional behavior.
+        </p>
+
+        <ul class="home-points">
+          <li>✔ Build leadership mindset at every level</li>
+          <li>✔ Drive discipline, ownership, and execution</li>
+          <li>✔ Strengthen collaboration and delivery excellence</li>
+        </ul>
+      </div>
+
+      <div class="home-visual">
+        <img 
+          src="https://images.unsplash.com/photo-1552664730-d307ca884978"
+          alt="Corporate Team"
+        >
+      </div>
+    </div>
+
+    <!-- Value Cards -->
+    <div class="home-cards">
+      <div class="value-card">
+        <h3>Mindset</h3>
+        <p>Build high standards, accountability, and persistence.</p>
+      </div>
+      <div class="value-card">
+        <h3>Discipline</h3>
+        <p>Create consistency, structure, and professional reliability.</p>
+      </div>
+      <div class="value-card">
+        <h3>Collaboration</h3>
+        <p>Align teams, stakeholders, and shared goals.</p>
+      </div>
+      <div class="value-card">
+        <h3>Execution</h3>
+        <p>Turn strategy into measurable business outcomes.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CHAMPION MINDSET -->
+<section id="champion" class="page">
+  <div class="home-wrapper">
+<button onclick="playAudio()">▶ Play Audio</button>
+<button onclick="pauseAudio()">⏸ Pause Audio</button>
+
+<audio id="pageAudio">
+    <source src="https://jumpshare.com/s/d3hXMMZiwv071aRwC4tl" type="Champion Mindset-1.mp3">
+</audio>
+
+    <!-- HERO -->
+    <div class="home-hero">
+      <div class="home-text">
+        <h2>Champion Mindset</h2>
+        <p class="subtitle">
+          High standards, ownership, resilience, and impact-driven thinking.
+        </p>
+
+        <ul class="home-points">
+          <li>✔ Think beyond tasks — focus on outcomes</li>
+          <li>✔ Take ownership from start to finish</li>
+          <li>✔ Persist despite challenges</li>
+          <li>✔ Maintain high professional standards</li>
+        </ul>
+      </div>
+
+      <div class="home-visual">
+        <img src="https://ericbaileyglobal.com.au/wp-content/uploads/2017/09/Champion-Mindset-The-Secrets-to-Success-1024x576.webp">
+      </div>
+    </div>
+
+    <!-- CHAMPION TABS -->
+   <div class="home-cards">
+
+
+  <!-- TAB 1 -->
+  <div class="value-card" onclick="openChampionTab('standards')">
+    <h3>High Standards</h3>
+    <p>Excellence is a habit, not an event.</p>
+  </div>
+
+  <!-- TAB 2 -->
+  <div class="value-card" onclick="openChampionTab('ownership')">
+    <h3>Ownership</h3>
+    <p>Take responsibility end-to-end.</p>
+  </div>
+
+  <!-- TAB 3 -->
+  <div class="value-card" onclick="openChampionTab('resilience')">
+    <h3>Resilience</h3>
+    <p>Stay strong under pressure.</p>
+  </div>
+
+  <!-- TAB 4 -->
+  <div class="value-card" onclick="openChampionTab('impact')">
+    <h3>Impact Focus</h3>
+    <p>Results matter more than activity.</p>
+  </div>
+<!-- TAB 5 -->
+<div class="value-card" onclick="openChampionTab('growth')">
+  <h3>Growth Orientation</h3>
+  <p>Continuous improvement mindset.</p>
+</div>
+
+<!-- TAB 6 -->
+<div class="value-card" onclick="openChampionTab('ethics')">
+  <h3>Professional Ethics</h3>
+  <p>Integrity and responsibility.</p>
+</div>
+<!-- TAB 5 -->
+<div class="value-card" onclick="openChampionTab('recognition')">
+  <h3>Recognition & Performance</h3>
+  <p>Recognition fuels excellence and motivation.</p>
+</div>
+
+<!-- TAB 6 -->
+<div class="value-card" onclick="openChampionTab('finish')">
+  <h3>Finish What You Start</h3>
+  <p>Persistence and follow-through define champions.</p>
+</div>
+
+</div>
+
+    <!-- TAB CONTENT AREA -->
+
+    <!-- High Standards -->
+    <div id="standards" class="champion-tab block" style="display:none">
+      <h2>High Standards</h2>
+      <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d">
+
+      <div class="point">Champions set high expectations for themselves.</div>
+      <div class="point">Quality is never compromised.</div>
+      <div class="point">Professional behavior is consistent.</div>
+      <div class="point">Excellence becomes the baseline.</div>
+    </div>
+
+    <!-- Ownership -->
+    <div id="ownership" class="champion-tab block" style="display:none">
+      <h2>Ownership & Accountability</h2>
+      <img src="https://www.cloudkeeper.com/cms-assets/s3fs-public/2023-10/Ownership%20and%20Accountability.png">
+
+      <div class="point">Ownership means responsibility without excuses.</div>
+      <div class="point">Accountable for outcomes, not just effort.</div>
+      <div class="point">Problems are solved, not passed.</div>
+      <div class="point">Trust grows through reliability.</div>
+    </div>
+
+    <!-- Resilience -->
+    <div id="resilience" class="champion-tab block" style="display:none">
+      <h2>Resilience & Persistence</h2>
+      <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0">
+
+      <div class="point">Challenges are handled calmly.</div>
+      <div class="point">Setbacks become learning moments.</div>
+      <div class="point">Energy remains steady under pressure.</div>
+      <div class="point">Champions finish what they start.</div>
+    </div>
+
+    <!-- Impact -->
+    <div id="impact" class="champion-tab block" style="display:none">
+      <h2>Impact-Driven Thinking</h2>
+      <img src="https://miro.medium.com/v2/resize:fit:1400/1*njnZ7hca8cvyzdm424D1pQ.jpeg">
+
+      <div class="point">Focus on business and customer impact.</div>
+      <div class="point">Measure success through results.</div>
+      <div class="point">Prioritize value over activity.</div>
+      <div class="point">Align actions with strategy.</div>
+    </div>
+<div id="growth" class="champion-tab block" style="display:none">
+  <h2>Growth Orientation</h2>
+
+  <img src="https://media.giphy.com/media/26BRuo6sLetdllPAQ/giphy.gif">
+
+  <div class="point">Champions continuously seek improvement.</div>
+  <div class="point">Learning is treated as a daily habit.</div>
+  <div class="point">Feedback is used to grow, not defend.</div>
+  <div class="point">Challenges are opportunities to evolve.</div>
+  <div class="point">Growth mindset fuels long-term success.</div>
+</div>
+<div id="ethics" class="champion-tab block" style="display:none">
+  <h2>Professional Ethics</h2>
+
+  <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216">
+
+  <div class="point">Integrity builds credibility and trust.</div>
+  <div class="point">Ethical behavior guides decisions.</div>
+  <div class="point">Responsibility goes beyond rules.</div>
+  <div class="point">Respect for people and processes.</div>
+  <div class="point">Ethics define long-term reputation.</div>
+</div>
+
+  </div>
+<!-- HIGH STANDARDS -->
+<div id="cm-standards" class="champion-tab block" style="display:none">
+  <h2>High Standards</h2>
+  <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d">
+  <div class="point">Set high expectations</div>
+  <div class="point">Never compromise quality</div>
+  <div class="point">Excellence is the baseline</div>
+</div>
+
+<!-- OWNERSHIP -->
+<div id="cm-ownership" class="champion-tab block" style="display:none">
+  <h2>Ownership</h2>
+  <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+  <div class="point">Own outcomes</div>
+  <div class="point">Solve problems</div>
+  <div class="point">Build trust</div>
+</div>
+
+<!-- RESILIENCE -->
+<div id="cm-resilience" class="champion-tab block" style="display:none">
+  <h2>Resilience</h2>
+  <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0">
+  <div class="point">Stay calm</div>
+  <div class="point">Bounce back</div>
+  <div class="point">Finish strong</div>
+</div>
+
+<!-- IMPACT -->
+<div id="cm-impact" class="champion-tab block" style="display:none">
+  <h2>Impact Focus</h2>
+  <img src="https://images.unsplash.com/photo-1552664730-d307ca884978">
+  <div class="point">Focus on results</div>
+  <div class="point">Deliver value</div>
+  <div class="point">Think business</div>
+</div>
+
+<!-- SELF DISCIPLINE -->
+<div id="cm-discipline" class="champion-tab block" style="display:none">
+  <h2>Self Discipline</h2>
+  <img src="https://media.giphy.com/media/3o7TKMt1VVNkHV2PaE/giphy.gif">
+  <div class="point">Control habits</div>
+  <div class="point">Stay focused</div>
+  <div class="point">Be consistent</div>
+</div>
+
+<!-- GROWTH -->
+<div id="cm-growth" class="champion-tab block" style="display:none">
+  <h2>Growth Mindset</h2>
+  <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b">
+  <div class="point">Learn daily</div>
+  <div class="point">Accept feedback</div>
+  <div class="point">Improve continuously</div>
+</div>
+<div id="recognition" class="champion-tab block" style="display:none">
+  <h2>Recognition & Fuel for Performance</h2>
+
+  <img src="https://www-assets.perkbox.com/media/11475/i960/75c78e9d73939611c200.jpg">
+
+  <div class="point">
+    Recognition reinforces high standards and motivates sustained performance.
+  </div>
+  <div class="point">
+    Champions do not work only for rewards, but recognition reflects impact.
+  </div>
+  <div class="point">
+    Consistent effort earns trust, visibility, and leadership credibility.
+  </div>
+  <div class="point">
+    Feedback and appreciation fuel long-term engagement.
+  </div>
+  <div class="point">
+    Performance aligned with purpose leads to meaningful recognition.
+  </div>
+</div>
+<div id="finish" class="champion-tab block" style="display:none">
+  <h2>Champions Finish What They Start</h2>
+
+  <img src="https://pbs.twimg.com/media/G9YAW4-XEAA2pXH?format=jpg&name=large">
+
+  <div class="point">
+    Champions demonstrate persistence even under pressure.
+  </div>
+  <div class="point">
+    They stay committed until outcomes are delivered.
+  </div>
+  <div class="point">
+    Obstacles are treated as challenges, not excuses.
+  </div>
+  <div class="point">
+    Follow-through builds reliability and professional trust.
+  </div>
+  <div class="point">
+    Completion mindset separates high performers from average contributors.
+  </div>
+</div>
+
+</section>
+
+
+<!-- DISCIPLINE LAB -->
+<section id="discipline" class="page">
+
+ <div class="home-wrapper">
+
+  <!-- HERO -->
+  <div class="home-hero">
+    <div class="home-text">
+      <h2>Discipline & Professionalism</h2>
+      <p class="subtitle">
+        Consistency, standards, reliability, and structured execution.
+      </p>
+
+      <ul class="home-points">
+        <li>✔ Discipline builds trust and credibility</li>
+        <li>✔ Professional behavior reflects leadership</li>
+        <li>✔ Structure creates predictability and success</li>
+        <li>✔ Quality and consistency drive long-term results</li>
+      </ul>
+    </div>
+
+    <div class="home-visual">
+      <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d">
+    </div>
+  </div>
+
+  <!-- DISCIPLINE CARDS -->
+  <div class="home-cards">
+
+  <div class="value-card" onclick="toggleDiscipline('d1')">
+    <h3>Professionalism</h3>
+    <p>Integrity & workplace ethics</p>
+  </div>
+
+  <div class="value-card" onclick="toggleDiscipline('d2')">
+    <h3>Time Discipline</h3>
+    <p>Reliability through punctuality</p>
+  </div>
+
+  <div class="value-card" onclick="toggleDiscipline('d3')">
+    <h3>Consistency</h3>
+    <p>Trust through repetition</p>
+  </div>
+
+  <div class="value-card" onclick="toggleDiscipline('d4')">
+    <h3>Clarity</h3>
+    <p>Clear goals & expectations</p>
+  </div>
+
+  <div class="value-card" onclick="toggleDiscipline('d5')">
+    <h3>Quality Management</h3>
+    <p>Doing it right the first time</p>
+  </div>
+
+  <div class="value-card" onclick="toggleDiscipline('d6')">
+    <h3>Focus & Priorities</h3>
+    <p>The power of saying no</p>
+  </div>
+
+  <div class="value-card" onclick="toggleDiscipline('d7')">
+    <h3>Planning</h3>
+    <p>Momentum in disguise</p>
+  </div>
+
+  <div class="value-card" onclick="toggleDiscipline('d8')">
+    <h3>Operational Excellence</h3>
+    <p>Structure behind success</p>
+  </div>
+
+</div>
+
+
+  <!-- CONTENT PANELS -->
+
+ <!-- DISCIPLINE CONTENT -->
+
+<div id="d1" class="discipline-tab block" style="display:none">
+  <h2>Professionalism</h2>
+  <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d">
+  <div class="point">Demonstrate integrity and respect</div>
+  <div class="point">Maintain ethical standards</div>
+  <div class="point">Professional communication builds trust</div>
+</div>
+
+<div id="d2" class="discipline-tab block" style="display:none">
+  <h2>Time Discipline</h2>
+  <img src="https://codingbee.id/wp-content/uploads/2024/01/DALL%C2%B7E-2024-01-10-10.03.10-An-updated-illustration-showing-various-aspects-of-time-discipline-in-a-childs-life-with-corrected-typography.-The-image-should-prominently-display-t-1.webp">
+  <div class="point">Time discipline reflects leadership</div>
+  <div class="point">Deadlines create reliability</div>
+  <div class="point">Respect others’ time</div>
+</div>
+
+<div id="d3" class="discipline-tab block" style="display:none">
+  <h2>Consistency Builds Trust</h2>
+  <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0">
+  <div class="point">Consistency removes uncertainty</div>
+  <div class="point">Reliable actions build credibility</div>
+  <div class="point">Trust is earned repeatedly</div>
+</div>
+
+<div id="d4" class="discipline-tab block" style="display:none">
+  <h2>Clarity</h2>
+  <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf">
+  <div class="point">Clear goals eliminate confusion</div>
+  <div class="point">Defined roles improve efficiency</div>
+  <div class="point">Clarity accelerates execution</div>
+</div>
+
+<div id="d5" class="discipline-tab block" style="display:none">
+  <h2>Quality Management</h2>
+  <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e">
+  <div class="point">Quality builds reputation</div>
+  <div class="point">Avoid rework by doing it right</div>
+  <div class="point">Standards ensure excellence</div>
+</div>
+
+<div id="d6" class="discipline-tab block" style="display:none">
+  <h2>Focus & Priorities</h2>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_Uoi2LqZnynn7dftk9j6rIN7Kco5VpRnEFA&s">
+  <div class="point">Focus drives performance</div>
+  <div class="point">Eliminate low-value distractions</div>
+  <div class="point">Say no to protect priorities</div>
+</div>
+
+<div id="d7" class="discipline-tab block" style="display:none">
+  <h2>Planning</h2>
+  <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085">
+  <div class="point">Planning creates momentum</div>
+  <div class="point">Anticipate risks early</div>
+  <div class="point">Execution becomes smoother</div>
+</div>
+
+<div id="d8" class="discipline-tab block" style="display:none">
+  <h2>Operational Excellence</h2>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8dpCbpMNee8d_0Q7umu81RQXctH3yoi67eQ&s">
+  <div class="point">You cannot scale chaos</div>
+  <div class="point">Processes ensure stability</div>
+  <div class="point">Discipline sustains growth</div>
+</div>
+    <!-- TAB CONTENT AREA -->
+
+    <!-- High Standards -->
+    <div id="standards" class="champion-tab block" style="display:none">
+      <h2>High Standards</h2>
+      <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d">
+
+      <div class="point">Champions set high expectations for themselves.</div>
+      <div class="point">Quality is never compromised.</div>
+      <div class="point">Professional behavior is consistent.</div>
+      <div class="point">Excellence becomes the baseline.</div>
+    </div>
+
+    <!-- Ownership -->
+    <div id="ownership" class="champion-tab block" style="display:none">
+      <h2>Ownership & Accountability</h2>
+      <img src="https://www.bing.com/images/search?q=Ownership+%26+Accountability+GIF&form=HDRSC3&first=1">
+
+      <div class="point">Ownership means responsibility without excuses.</div>
+      <div class="point">Accountable for outcomes, not just effort.</div>
+      <div class="point">Problems are solved, not passed.</div>
+      <div class="point">Trust grows through reliability.</div>
+    </div>
+
+    <!-- Resilience -->
+    <div id="resilience" class="champion-tab block" style="display:none">
+      <h2>Resilience & Persistence</h2>
+      <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0">
+
+      <div class="point">Challenges are handled calmly.</div>
+      <div class="point">Setbacks become learning moments.</div>
+      <div class="point">Energy remains steady under pressure.</div>
+      <div class="point">Champions finish what they start.</div>
+    </div>
+
+    <!-- Impact -->
+    <div id="impact" class="champion-tab block" style="display:none">
+      <h2>Impact-Driven Thinking</h2>
+      <img src="https://jooinn.com/images/thinking-5.jpgs">
+
+      <div class="point">Focus on business and customer impact.</div>
+      <div class="point">Measure success through results.</div>
+      <div class="point">Prioritize value over activity.</div>
+      <div class="point">Align actions with strategy.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership" class="page">
+
+  <div class="home-wrapper">
+
+    <!-- HERO -->
+    <div class="home-hero">
+      <div class="home-text">
+        <h2>Learning & Leadership</h2>
+        <p class="subtitle">
+          Leadership is behavior, influence, and responsibility — not position.
+        </p>
+
+        <ul class="home-points">
+          <li>✔ Built on respect and trust</li>
+          <li>✔ Influence without authority</li>
+          <li>✔ Lead through action and presence</li>
+          <li>✔ Turn learning into lasting impact</li>
+        </ul>
+      </div>
+
+      <div class="home-visual">
+        <img src="https://img.freepik.com/free-photo/leader-authority-boss-coach-director-manager-concept_53876-133859.jpg?semt=ais_hybrid&w=740&q=80">
+      </div>
+    </div>
+
+    <!-- LEARNING CARDS -->
+    <div class="home-cards">
+
+      <div class="value-card" onclick="toggleLearning('l1')">
+        <h3>Built on Respect</h3>
+        <p>Trust begins with behavior</p>
+      </div>
+
+      <div class="value-card" onclick="toggleLearning('l2')">
+        <h3>Trust from Day One</h3>
+        <p>Credibility is earned</p>
+      </div>
+
+      <div class="value-card" onclick="toggleLearning('l3')">
+        <h3>Beyond Titles</h3>
+        <p>Impact over authority</p>
+      </div>
+
+      <div class="value-card" onclick="toggleLearning('l4')">
+        <h3>Presence & Communication</h3>
+        <p>Silent leadership speaks</p>
+      </div>
+
+      <div class="value-card" onclick="toggleLearning('l5')">
+        <h3>Emotional Intelligence</h3>
+        <p>The leadership multiplier</p>
+      </div>
+
+      <div class="value-card" onclick="toggleLearning('l6')">
+        <h3>Leadership Under Pressure</h3>
+        <p>Strength when it’s hard</p>
+      </div>
+
+      <div class="value-card" onclick="toggleLearning('l7')">
+        <h3>Influence Without Title</h3>
+        <p>Visibility & ownership</p>
+      </div>
+
+      <div class="value-card" onclick="toggleLearning('l8')">
+        <h3>Learning → Legacy</h3>
+        <p>Integration & endurance</p>
+      </div>
+
+    </div>
+
+    <!-- CONTENT TABS -->
+
+    <div id="l1" class="learning-tab block" style="display:none">
+      <h2>Built on Respect</h2>
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRVZ7kI89IqBKPpslGbIbJzqTcDGeocwnrA6Q&s">
+      <div class="point">Respect is the foundation of leadership</div>
+      <div class="point">Behavior creates influence</div>
+      <div class="point">Trust grows through consistency</div>
+    </div>
+
+    <div id="l2" class="learning-tab block" style="display:none">
+      <h2>Building Trust from Day One</h2>
+      <img src="https://makingteams.com/wp-content/uploads/2022/11/%D0%A1%D0%BD%D0%B8%D0%BC%D0%BE%D0%BA-%D1%8D%D0%BA%D1%80%D0%B0%D0%BD%D0%B0-2022-11-09-%D0%B2-125900.png">
+      <div class="point">Credibility is earned, not declared</div>
+      <div class="point">Promises must match actions</div>
+      <div class="point">Trust precedes influence</div>
+    </div>
+
+    <div id="l3" class="learning-tab block" style="display:none">
+      <h2>Beyond Titles, Into Impact</h2>
+      <img src="https://www.productleadership.com/wp-content/uploads/2017/09/2-3-1.jpg">
+      <div class="point">Leadership is not positional</div>
+      <div class="point">Impact matters more than authority</div>
+      <div class="point">Act like an owner</div>
+    </div>
+
+    <div id="l4" class="learning-tab block" style="display:none">
+      <h2>The Power of Presence</h2>
+      <img src="https://miro.medium.com/v2/0*kZTMd-wOgMeR9hce.jpg">
+      <div class="point">Presence builds confidence</div>
+      <div class="point">Communication sets direction</div>
+      <div class="point">Silence can lead powerfully</div>
+    </div>
+
+    <div id="l5" class="learning-tab block" style="display:none">
+      <h2>Emotional Intelligence</h2>
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFaOrS2_wMyj7mY-bpfFEZxxWQ4JgHBgPMKQ&s">
+      <div class="point">Self-awareness strengthens leadership</div>
+      <div class="point">Empathy multiplies influence</div>
+      <div class="point">Emotions guide decisions</div>
+    </div>
+
+    <div id="l6" class="learning-tab block" style="display:none">
+      <h2>Leadership Under Pressure</h2>
+      <img src="https://owenvansyckle.com/wp-content/uploads/2025/05/Leadership-Under-Pressure.jpg">
+      <div class="point">Be steady when it’s not easy</div>
+      <div class="point">Apollo 13: calm leadership in crisis</div>
+      <div class="point">Pressure reveals character</div>
+    </div>
+
+    <div id="l7" class="learning-tab block" style="display:none">
+      <h2>Influence Without a Title</h2>
+      <img src="https://riseupglobal.co/wp-content/uploads/2014/03/influence-without-authority.webp">
+      <div class="point">Visibility comes from action</div>
+      <div class="point">Disagree without damaging trust</div>
+      <div class="point">Manage expectations early</div>
+    </div>
+
+    <div id="l8" class="learning-tab block" style="display:none">
+      <h2>Turning Learning into Legacy</h2>
+      <img src="https://brain-smart.com/wp-content/uploads/knowledge-transfer.jpg">
+      <div class="point">Adapt through change</div>
+      <div class="point">Balance agility and structure</div>
+      <div class="point">Endurance creates lasting impact</div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- TEAMWORK -->
+<section id="teamwork" class="page">
+
+  <div class="home-wrapper">
+
+    <!-- HERO -->
+    <div class="home-hero">
+      <div class="home-text">
+        <h2>Teamwork & Collaboration</h2>
+        <p class="subtitle">
+          Alignment, trust, and collective success through collaboration.
+        </p>
+
+        <ul class="home-points">
+          <li>✔ Shared goals create strong alignment</li>
+          <li>✔ Trust multiplies performance</li>
+          <li>✔ Collaboration delivers better outcomes</li>
+          <li>✔ Collective success over individual credit</li>
+        </ul>
+      </div>
+
+      <div class="home-visual">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c">
+      </div>
+    </div>
+
+ 
+    <!-- TEAMWORK CARDS -->
+    <div class="home-cards">
+
+      <div class="value-card" onclick="toggleTab('.team-tab','t1')">
+        <h3>Collaboration Creates Multiplication</h3>
+        <p>Results beyond individual effort</p>
+      </div>
+
+      <div class="value-card" onclick="toggleTab('.team-tab','t2')">
+        <h3>Recognition Fuels Performance</h3>
+        <p>Motivation through appreciation</p>
+      </div>
+
+      <div class="value-card" onclick="toggleTab('.team-tab','t3')">
+        <h3>One Team, One Mission</h3>
+        <p>Shared purpose and alignment</p>
+      </div>
+
+      <div class="value-card" onclick="toggleTab('.team-tab','t4')">
+        <h3>Stakeholder Management</h3>
+        <p>Influence through alignment</p>
+      </div>
+
+      <div class="value-card" onclick="toggleTab('.team-tab','t5')">
+        <h3>Portfolio Governance</h3>
+        <p>Structure and oversight</p>
+      </div>
+
+      <div class="value-card" onclick="toggleTab('.team-tab','t6')">
+        <h3>Program & Portfolio View</h3>
+        <p>Seeing the bigger picture</p>
+      </div>
+
+      <div class="value-card" onclick="toggleTab('.team-tab','t7')">
+        <h3>Procurement Management</h3>
+        <p>Partnering for success</p>
+      </div>
+
+      <div class="value-card" onclick="toggleTab('.team-tab','t8')">
+        <h3>Resource Management</h3>
+        <p>Right strengths, right place</p>
+      </div>
+
+    </div>
+
+    <!-- CONTENT TABS -->
+
+    <div id="t1" class="team-tab block" style="display:none">
+      <h2>Collaboration Creates Multiplication</h2>
+      <img src="https://images.surferseo.art/d5c6ea6a-f41a-4d95-a0e5-86cbba531922.png">
+      <div class="point">Teamwork produces results greater than individual effort</div>
+      <div class="point">Diverse skills strengthen outcomes</div>
+      <div class="point">Shared ownership accelerates success</div>
+    </div>
+
+    <div id="t2" class="team-tab block" style="display:none">
+      <h2>Recognition Fuels Performance</h2>
+      <img src="https://freearticleland.com/wp-content/uploads/2023/12/Transformative-Power-of-Employee-Recognition-Fostering-Engagement-and-Performance.jpg">
+      <div class="point">Recognition reinforces positive behavior</div>
+      <div class="point">Motivation improves consistency</div>
+      <div class="point">Celebration strengthens morale</div>
+    </div>
+
+    <div id="t3" class="team-tab block" style="display:none">
+      <h2>One Team, One Mission</h2>
+      <img src="https://i.ytimg.com/vi/zMETaMDdgu4/maxresdefault.jpg">
+      <div class="point">Clear mission reduces conflict</div>
+      <div class="point">Alignment improves efficiency</div>
+      <div class="point">Unity creates shared accountability</div>
+    </div>
+
+    <div id="t4" class="team-tab block" style="display:none">
+      <h2>Stakeholder Management</h2>
+      <img src="https://lirp.cdn-website.com/df735c7c/dms3rep/multi/opt/Stakeholder+management+Blog+September+2023-1920w.jpg">
+      <div class="point">Understand stakeholder needs early</div>
+      <div class="point">Align expectations proactively</div>
+      <div class="point">Build trust through communication</div>
+    </div>
+
+    <div id="t5" class="team-tab block" style="display:none">
+      <h2>Portfolio Governance</h2>
+      <img src=" https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSaU4POOYicQCiCvUghl3sldli12C3IB277uQ&s">
+      <div class="point">Governance ensures alignment</div>
+      <div class="point">Clear roles prevent confusion</div>
+      <div class="point">Oversight drives accountability</div>
+    </div>
+
+    <div id="t6" class="team-tab block" style="display:none">
+      <h2>Program & Portfolio Management</h2>
+      <img src="https://images.unsplash.com/photo-1552664730-d307ca884978">
+      <div class="point">Connect projects to strategy</div>
+      <div class="point">Optimize resources across initiatives</div>
+      <div class="point">Maximize organizational value</div>
+    </div>
+
+    <div id="t7" class="team-tab block" style="display:none">
+      <h2>Procurement Management</h2>
+      <img src="https://www.consultingedge.net/wp-content/uploads/2025/07/Program-Portfolio-Management-Tools-6-Key-Benefits-for-Success.jpg">
+      <div class="point">Choose reliable partners</div>
+      <div class="point">Ensure value for investment</div>
+      <div class="point">Collaborate for mutual success</div>
+    </div>
+
+    <div id="t8" class="team-tab block" style="display:none">
+      <h2>Resource Management</h2>
+      <img src="https://www.bmc.net/blog/wp-content/uploads/2025/01/piclumen-1736776344429.png">
+      <div class="point">Place strengths where they matter most</div>
+      <div class="point">Balance workloads effectively</div>
+      <div class="point">Maximize team productivity</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXECUTION -->
+
+  <section id="execution" class="page">
+
+  <div class="home-wrapper">
+
+    <!-- HERO -->
+    <div class="home-hero">
+      <div class="home-text">
+        <h2>Project, Program & Strategy Execution</h2>
+        <p class="subtitle">
+          Turning plans into measurable results through disciplined execution.
+        </p>
+
+        <ul class="home-points">
+          <li>✔ Clear planning and ownership</li>
+          <li>✔ Risk-aware delivery</li>
+          <li>✔ Strong communication</li>
+          <li>✔ Business value realization</li>
+        </ul>
+      </div>
+
+      <div class="home-visual">
+        <img src="https://thumbs.dreamstime.com/z/planning-execution-little-d-man-running-planning-box-towards-action-box-against-white-background-30149969.jpg">
+      </div>
+    </div>
+
+    <!-- EXECUTION CARDS -->
+    <div class="home-cards">
+
+      <div class="value-card" onclick="toggleExecution('e1')">
+        <h3>Project Management Excellence</h3>
+        <p>Foundation of successful delivery</p>
+      </div>
+
+      <div class="value-card" onclick="toggleExecution('e2')">
+        <h3>Break It Down to Build It Up</h3>
+        <p>Milestones create momentum</p>
+      </div>
+
+      <div class="value-card" onclick="toggleExecution('e3')">
+        <h3>RACI for Role Clarity</h3>
+        <p>Clear accountability</p>
+      </div>
+
+      <div class="value-card" onclick="toggleExecution('e4')">
+        <h3>Risk Management</h3>
+        <p>Prepare before problems arise</p>
+      </div>
+
+      <div class="value-card" onclick="toggleExecution('e5')">
+        <h3>Communication Planning</h3>
+        <p>The oxygen of projects</p>
+      </div>
+
+      <div class="value-card" onclick="toggleExecution('e6')">
+        <h3>Integration Management</h3>
+        <p>Bringing everything together</p>
+      </div>
+
+      <div class="value-card" onclick="toggleExecution('e7')">
+        <h3>Benefits Realization</h3>
+        <p>Delivering business value</p>
+      </div>
+
+      <div class="value-card" onclick="toggleExecution('e8')">
+        <h3>Strategy Execution</h3>
+        <p>From vision to results</p>
+      </div>
+
+    </div>
+
+    <!-- EXECUTION CONTENT -->
+
+    <div id="e1" class="execution-tab block">
+      <h2>Project Management Excellence</h2>
+      <img src="https://www.mbacsi.com/wp-content/uploads/2020/05/project-management-scaled.jpg">
+      <div class="point">Clear objectives guide execution</div>
+      <div class="point">Planning ensures predictability</div>
+      <div class="point">Discipline sustains delivery quality</div>
+    </div>
+
+    <div id="e2" class="execution-tab block">
+      <h2>Break It Down to Build It Up</h2>
+      <img src="https://ak-d.tripcdn.com/images/1i66o12000dhyqz1sF488.jpg?proc=source/trip">
+      <div class="point">Large goals become manageable</div>
+      <div class="point">Milestones create momentum</div>
+      <div class="point">Progress becomes visible</div>
+    </div>
+
+    <div id="e3" class="execution-tab block">
+      <h2>RACI – Role Clarity</h2>
+      <img src="https://blog.bankerscompliance.com/hubfs/clarity.jpeg#keepProtocol">
+      <div class="point">Eliminates confusion</div>
+      <div class="point">Strengthens accountability</div>
+      <div class="point">Improves execution speed</div>
+    </div>
+
+    <div id="e4" class="execution-tab block">
+      <h2>Risk Management</h2>
+      <img src="https://siteprod.mega.com/sites/tera/files/2024-01/risk-management-process-definition.webp">
+      <div class="point">Identify risks early</div>
+      <div class="point">Prepare mitigation plans</div>
+      <div class="point">Reduce surprises</div>
+    </div>
+
+    <div id="e5" class="execution-tab block">
+      <h2>Communication Planning</h2>
+      <img src="https://www.orsys.fr/orsys-lemag/wp-content/uploads/2024/07/AdobeStock_754572834.jpeg">
+      <div class="point">Keeps teams aligned</div>
+      <div class="point">Builds stakeholder confidence</div>
+      <div class="point">Prevents misunderstanding</div>
+    </div>
+
+    <div id="e6" class="execution-tab block">
+      <h2>Integration Management</h2>
+      <img src="https://www.teamly.com/blog/wp-content/uploads/2022/09/What-is-Integration-Management-768x353.png">
+      <div class="point">Connects all moving parts</div>
+      <div class="point">Manages dependencies</div>
+      <div class="point">Drives unified delivery</div>
+    </div>
+
+    <div id="e7" class="execution-tab block">
+      <h2>Benefits Realization</h2>
+      <img src="https://www.rosemet.com/wp-content/uploads/2025/01/WhatisaBenefitsRealizationPlan.jpg">
+      <div class="point">Value defines success</div>
+      <div class="point">Outcomes matter more than outputs</div>
+      <div class="point">Align delivery to business goals</div>
+    </div>
+
+    <div id="e8" class="execution-tab block">
+      <h2>Strategy Execution</h2>
+      <img src="https://media.istockphoto.com/id/1450667766/photo/from-vision-through-strategy-and-execution-to-success.jpg?s=1024x1024&w=is&k=20&c=87LvjcMMnmquiUDb1tTV9Q6KDgUvZlKPZUzTcYUZ_dY=">
+      <div class="point">Translate vision into action</div>
+      <div class="point">Prioritize high-impact initiatives</div>
+      <div class="point">Deliver sustainable results</div>
+    </div>
+<!-- =============================
+     EXECUTION GAME
+============================= -->
+
+<div class="block execution-game">
+
+  <h2>🎮 Execution Challenge</h2>
+  <p class="subtitle">Test your execution mindset</p>
+
+  <div id="execGame">
+
+    <div class="game-question active">
+      <h3>1️⃣ What ensures successful execution?</h3>
+      <button onclick="execWrong()">Luck</button>
+      <button onclick="execNext()">Clear Planning</button>
+    </div>
+
+    <div class="game-question">
+      <h3>2️⃣ What keeps teams aligned?</h3>
+      <button onclick="execNext()">Communication</button>
+      <button onclick="execWrong()">Assumptions</button>
+    </div>
+
+    <div class="game-question">
+      <h3>3️⃣ Execution success is measured by?</h3>
+      <button onclick="execWrong()">Effort</button>
+      <button onclick="execFinish()">Business Results</button>
+    </div>
+
+    <div id="execScore"></div>
+
+  </div>
+
+</div>
+
+  </div>
+
+<!-- =============================
+   FINAL UNDERSTANDING ASSESSMENT
+============================= -->
+<div class="block execution-game">
+
+  <h2>🧠 Understanding Level Assessment</h2>
+  <p class="subtitle">
+    Answer based on real workplace behavior, not theory.
+  </p>
+
+  <div id="finalGame">
+
+    <!-- Q1 -->
+    <div class="final-question active">
+      <h3>1️⃣ A deadline is at risk. What is the MOST professional response?</h3>
+      <button onclick="finalAnswer(false)">Wait and hope it resolves</button>
+      <button onclick="finalAnswer(true)">Inform stakeholders early and propose a solution</button>
+      <button onclick="finalAnswer(false)">Blame dependencies later</button>
+    </div>
+
+    <!-- Q2 -->
+    <div class="final-question">
+      <h3>2️⃣ What best reflects a Champion Mindset?</h3>
+      <button onclick="finalAnswer(false)">Doing only assigned tasks</button>
+      <button onclick="finalAnswer(true)">Owning outcomes beyond role boundaries</button>
+      <button onclick="finalAnswer(false)">Avoiding risks completely</button>
+    </div>
+
+    <!-- Q3 -->
+    <div class="final-question">
+      <h3>3️⃣ Discipline at work primarily creates:</h3>
+      <button onclick="finalAnswer(false)">Control</button>
+      <button onclick="finalAnswer(true)">Trust and predictability</button>
+      <button onclick="finalAnswer(false)">Fear</button>
+    </div>
+
+    <!-- Q4 -->
+    <div class="final-question">
+      <h3>4️⃣ A leader without authority succeeds by:</h3>
+      <button onclick="finalAnswer(true)">Influence, consistency, and credibility</button>
+      <button onclick="finalAnswer(false)">Escalations</button>
+      <button onclick="finalAnswer(false)">Strict instructions</button>
+    </div>
+
+    <!-- Q5 -->
+    <div class="final-question">
+      <h3>5️⃣ Execution success is BEST measured by:</h3>
+      <button onclick="finalAnswer(false)">Number of meetings</button>
+      <button onclick="finalAnswer(false)">Effort spent</button>
+      <button onclick="finalAnswer(true)">Business outcomes delivered</button>
+    </div>
+
+    <!-- RESULT -->
+    <div id="finalResult"></div>
+
+  </div>
+</div>
+</section>
+
+<footer>
+© 2026 Corporate Training Portal – Professional Edition
+</footer>
+
+
+
+<script>
+/* =========================
+   PAGE NAVIGATION
+========================= */
+function openPage(id){
+  const transition = document.getElementById('pageTransition');
+  transition.classList.add('active');
+
+  setTimeout(() => {
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+    transition.classList.remove('active');
+  }, 350);
+}
+
+
+/* =========================
+   GENERIC TOGGLE LOGIC
+========================= */
+function toggleTab(tabClass, id){
+  const tab = document.getElementById(id);
+  const isOpen = tab.style.display === "block";
+
+  document.querySelectorAll(tabClass).forEach(t=>{
+    t.style.display="none";
+  });
+
+  if(!isOpen){
+    tab.style.display="block";
+    window.scrollTo({top:tab.offsetTop-80,behavior:'smooth'});
+  }
+}
+
+/* =========================
+   CHAMPION
+========================= */
+function openChampionTab(id){
+  toggleTab('.champion-tab', id);
+}
+
+/* =========================
+   DISCIPLINE
+========================= */
+function toggleDiscipline(id){
+  toggleTab('.discipline-tab', id);
+}
+
+/* =========================
+   LEARNING
+========================= */
+function toggleLearning(id){
+  toggleTab('.learning-tab', id);
+}
+/* =========================
+   EXECUTION
+========================= */
+function toggleExecution(id){
+  toggleTab('.execution-tab', id);
+}
+
+/* =========================
+   ACCORDION
+========================= */
+document.addEventListener('click',e=>{
+  if(e.target.classList.contains('accordion')){
+    const panel=e.target.nextElementSibling;
+    panel.style.maxHeight = panel.style.maxHeight ? null : panel.scrollHeight+"px";
+  }
+});
+
+/* =========================
+   SLIDESHOW
+========================= */
+document.querySelectorAll('.slideshow').forEach(show=>{
+  let slides=show.querySelectorAll('.slide');
+  let i=0;
+  setInterval(()=>{
+    slides[i].classList.remove('active');
+    i=(i+1)%slides.length;
+    slides[i].classList.add('active');
+  },3500);
+});
+</script>
+
+
+<!-- GAME LOCK OVERLAY -->
+<script>
+/* ===== GAME LOCK LOGIC ===== */
+
+let qIndex = 0;
+let unlocked = false;
+const questions = document.querySelectorAll('.question');
+
+/* Lock navigation until game finished */
+document.querySelectorAll('nav a').forEach(link=>{
+  link.addEventListener('click',e=>{
+    if(!unlocked){
+      e.preventDefault();
+      document.getElementById('gameMsg').innerText =
+        "⚠ Complete the challenge to unlock the portal";
+    }
+  });
+});
+
+function nextQ(){
+  questions[qIndex].classList.remove('active');
+  qIndex++;
+  questions[qIndex].classList.add('active');
+  document.getElementById('gameMsg').innerText = "";
+}
+
+function wrong(){
+  document.getElementById('gameMsg').innerText =
+    "❌ Incorrect. Try again like a professional!";
+}
+
+function finishGame(){
+  unlocked = true;
+  document.getElementById('gameOverlay').style.display = "none";
+
+  const confetti = document.createElement("div");
+  confetti.innerHTML = "🎉🎉🎉";
+  confetti.style.position="fixed";
+  confetti.style.inset="0";
+  confetti.style.display="flex";
+  confetti.style.alignItems="center";
+  confetti.style.justifyContent="center";
+  confetti.style.fontSize="5rem";
+  confetti.style.animation="fadeUp .8s ease";
+  document.body.appendChild(confetti);
+
+  setTimeout(()=>confetti.remove(),1200);
+}
+
+</script>
+<!-- AFTER GAME PAGE -->
+<section id="afterGame" class="page active">
+  <div class="home-wrapper">
+
+    <div class="home-hero">
+      <div class="home-text">
+        <h2>🎉 Welcome to the Training Portal</h2>
+        <p class="subtitle">
+          You’ve unlocked the platform. Here’s how to get started.
+        </p>
+
+        <ul class="home-points">
+          <li>✔ Explore Champion Mindset & Discipline</li>
+          <li>✔ Learn leadership through behavior</li>
+          <li>✔ Apply execution principles in real work</li>
+          <li>✔ Navigate freely using the menu above</li>
+        </ul>
+      </div>
+
+      <div class="home-visual">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978">
+      </div>
+    </div>
+
+    <div class="home-cards">
+      <div class="value-card" onclick="openPage('home')">
+        <h3>Start with Home</h3>
+        <p>Platform overview</p>
+      </div>
+
+      <div class="value-card" onclick="openPage('champion')">
+        <h3>Champion Mindset</h3>
+        <p>High standards & ownership</p>
+      </div>
+
+      <div class="value-card" onclick="openPage('discipline')">
+        <h3>Discipline</h3>
+        <p>Consistency & professionalism</p>
+      </div>
+
+      <div class="value-card" onclick="openPage('execution')">
+        <h3>Execution</h3>
+        <p>Deliver real results</p>
+      </div>
+    </div>
+
+  </div>
+
+
+
+</section>
+<button onclick="finishGame()">Finish</button>
+<script>
+/* =============================
+   EXECUTION GAME LOGIC
+============================= */
+
+let execIndex = 0;
+let execScore = 0;
+const execQuestions = document.querySelectorAll('.game-question');
+
+function execNext(){
+  execScore++;
+  execQuestions[execIndex].classList.remove('active');
+  execIndex++;
+  execQuestions[execIndex].classList.add('active');
+}
+
+function execWrong(){
+  document.getElementById('execScore').innerText =
+    "❌ Wrong choice. Think like an executor!";
+}
+
+function execFinish(){
+  execScore++;
+  execQuestions[execIndex].classList.remove('active');
+
+  document.getElementById('execScore').innerHTML =
+    `✅ Challenge Complete!<br>
+     Your Score: ${execScore}/3<br>
+     🏆 Execution Mindset Unlocked`;
+}
+</script>
+<script>
+/* =============================
+   FINAL UNDERSTANDING GAME LOGIC
+============================= */
+
+let finalIndex = 0;
+let finalScore = 0;
+const finalQuestions = document.querySelectorAll('.final-question');
+
+function finalAnswer(correct){
+  if(correct) finalScore++;
+
+  finalQuestions[finalIndex].classList.remove('active');
+  finalIndex++;
+
+  if(finalIndex < finalQuestions.length){
+    finalQuestions[finalIndex].classList.add('active');
+  } else {
+    showFinalResult();
+  }
+}
+
+function showFinalResult(){
+  let level = "";
+  let message = "";
+
+  if(finalScore <= 2){
+    level = "🟡 Beginner";
+    message = "Basic understanding. Focus on applying principles consistently.";
+  } else if(finalScore === 3){
+    level = "🟠 Intermediate";
+    message = "Good awareness. Practice real-world application.";
+  } else if(finalScore === 4){
+    level = "🟢 Advanced";
+    message = "Strong understanding with professional maturity.";
+  } else {
+    level = "🏆 Champion Level";
+    message = "You think and act like a true corporate champion.";
+  }
+
+  document.getElementById('finalResult').innerHTML = `
+    <p><strong>Your Level:</strong> ${level}</p>
+    <p>${message}</p>
+    <p>Score: ${finalScore} / 5</p>
+  `;
+}
+</script>
+<script>
+function playAudio() {
+    document.getElementById("pageAudio").play();
+}
+
+function pauseAudio() {
+    document.getElementById("pageAudio").pause();
+}
+</script>
+
+
+
+</body>
+</html>
